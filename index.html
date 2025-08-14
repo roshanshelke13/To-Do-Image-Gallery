@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ApexPlanet • Web Practice Project</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="A polished mini-project with a fixed responsive navbar, contact form, to-do list, and image gallery using HTML, CSS, and JavaScript.">
+</head>
+<body>
+
+  <!-- ======= Navbar ======= -->
+  <header class="site-header" id="top">
+    <nav class="navbar" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="ApexPlanet Home">
+        <span class="brand-logo">▲</span> ApexPlanet
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+        <li><a class="nav-link" href="#todo">To‑Do</a></li>
+        <li><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li>
+          <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">🌗</button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Spacer to avoid content hiding behind fixed header -->
+  <div class="header-spacer" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ======= Hero / Home ======= -->
+    <section class="hero section" id="home" aria-label="Introduction">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Build. Validate. Interact.</h1>
+          <p class="subtitle">
+            A clean practice project featuring a responsive layout, form validation,
+            a persistent to‑do list, and an image gallery — all in a sleek green & teal theme.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn ghost" href="#gallery">See Gallery</a>
+          </div>
+        </div>
+        <div class="hero-card" role="img" aria-label="Abstract green-teal gradient card">
+          <div class="stats">
+            <div><strong id="statTasks">0</strong><span>Tasks</span></div>
+            <div><strong id="statImages">0</strong><span>Images</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Contact Form ======= -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">Contact Form</h2>
+        <p class="section-lead">Real-time validation with accessible messages.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required minlength="2" />
+            <small class="error" id="nameError" aria-live="polite"></small>
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" placeholder="jane@example.com" required />
+            <small class="error" id="emailError" aria-live="polite"></small>
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" placeholder="How can we help?" required minlength="10"></textarea>
+            <small class="error" id="messageError" aria-live="polite"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Send</button>
+            <span class="form-status" id="formStatus" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======= To‑Do List ======= -->
+    <section class="section" id="todo" aria-labelledby="todo-title">
+      <div class="container">
+        <h2 id="todo-title">To‑Do List</h2>
+        <p class="section-lead">Add, edit, complete, delete — with filters and localStorage.</p>
+
+        <div class="todo-wrap">
+          <div class="todo-controls">
+            <input id="todoInput" class="input" type="text" placeholder="What needs to be done?" />
+            <button id="addTodo" class="btn primary">Add</button>
+          </div>
+
+          <div class="todo-filters" role="tablist" aria-label="Filter tasks">
+            <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="chip" data-filter="active" role="tab">Active</button>
+            <button class="chip" data-filter="completed" role="tab">Completed</button>
+            <button id="clearCompleted" class="chip ghost" title="Remove all completed tasks">Clear Completed</button>
+          </div>
+
+          <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Image Gallery ======= -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Image Gallery</h2>
+        <p class="section-lead">Upload images; they’re saved in your browser.</p>
+
+        <div class="gallery-controls">
+          <label class="upload-btn">
+            <input id="imgInput" type="file" accept="image/*" multiple aria-label="Upload images" />
+            Upload Images
+          </label>
+          <button id="clearGallery" class="btn ghost" title="Clear all images">Clear All</button>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> ApexPlanet • Built with HTML, CSS & JS</p>
+      <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
